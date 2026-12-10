@@ -1,0 +1,329 @@
+<template>
+  <div class="done-step">
+    <div class="done-step__hero">
+      <div class="done-step__check">
+        <Icon name="check" :size="32" />
+      </div>
+      <div class="eyebrow" style="margin-bottom: 8px;">{{ __( 'Setup complete', 'statute-seo' ) }}</div>
+      <!-- eslint-disable-next-line vue/no-v-html -->
+      <h1 class="h1" style="margin-bottom: 12px;" v-html="headline" />
+      <p class="dim" style="font-size: 14.5px; line-height: 1.6; max-width: 480px; margin: 0 auto;">
+        {{ __( 'Statute SEO is set up on this site. The core modules, such as the sitemap, redirections and schema, are already on. Run your first audit to see how your content scores, then review the modules and settings to tune things.', 'statute-seo' ) }}
+      </p>
+    </div>
+
+    <!-- Suggested next step: Connect Statute Cloud (optional) -->
+    <div class="done-step__suggest">
+      <div class="done-step__suggest-eyebrow">{{ __( 'Suggested next step', 'statute-seo' ) }}</div>
+
+      <div v-if="loadingState" class="connect-state connect-state--loading">
+        <Icon name="refresh" :size="14" />
+        {{ __( 'Checking Statute Cloud connection…', 'statute-seo' ) }}
+      </div>
+
+      <div v-else-if="connected" class="connect-state connect-state--ok">
+        <div class="connect-state__icon" aria-hidden="true">
+          <Icon name="check" :size="18" />
+        </div>
+        <div class="connect-state__body">
+          <div class="connect-state__title">{{ __( 'Connected to Statute Cloud', 'statute-seo' ) }}</div>
+          <div class="connect-state__meta">
+            <span v-if="account.email">{{ account.email }}</span>
+            <span v-if="account.plan" class="connect-state__plan">
+              <span class="dot" aria-hidden="true"></span>
+              {{ planLabel(account.plan) }}
+            </span>
+            <span v-if="typeof account.credit_balance === 'number'" class="connect-state__credits">
+              {{ sprintf(
+                /* translators: %d: number of remaining AI credits */
+                _n( '%d credit', '%d credits', account.credit_balance, 'statute-seo' ),
+                account.credit_balance,
+              ) }}
+            </span>
+          </div>
+          <div v-if="error" class="connect-error connect-error--inline" role="alert">{{ error }}</div>
+          <div class="connect-state__actions">
+            <button
+              type="button"
+              class="btn btn--ghost btn--sm"
+              :disabled="connecting || disconnecting"
+              @click="startConnect"
+            >
+              <Icon name="refresh" :size="12" />
+              {{ connecting ? __( 'Opening Statute Cloud…', 'statute-seo' ) : __( 'Reconnect', 'statute-seo' ) }}
+            </button>
+            <button
+              type="button"
+              class="btn btn--ghost btn--sm connect-state__danger"
+              :disabled="connecting || disconnecting"
+              @click="disconnect"
+            >
+              {{ disconnecting ? __( 'Disconnecting…', 'statute-seo' ) : __( 'Disconnect', 'statute-seo' ) }}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div v-else class="connect-card">
+        <div class="connect-card__head">
+          <div class="connect-card__title">{{ __( 'Connect Statute Cloud', 'statute-seo' ) }}</div>
+          <div class="connect-card__sub dim">
+            {{ connectSub }}
+          </div>
+        </div>
+
+        <div v-if="error" class="connect-error" role="alert">{{ error }}</div>
+
+        <div class="connect-card__actions">
+          <button
+            class="btn btn--accent"
+            :disabled="connecting"
+            @click="startConnect"
+          >
+            <Icon v-if="connecting" name="refresh" :size="13" />
+            <Icon v-else name="link" :size="13" />
+            {{ connecting ? __( 'Opening Statute Cloud…', 'statute-seo' ) : __( 'Connect Statute Cloud', 'statute-seo' ) }}
+          </button>
+          <span class="dim done-step__skip-hint">
+            {{ __( 'You can also connect later from the AI page.', 'statute-seo' ) }}
+          </span>
+        </div>
+        <HubSyncNote />
+      </div>
+    </div>
+
+    <div class="done-step__secondary">
+      <button class="btn" @click="finish('audit')">{{ __( 'Run first audit', 'statute-seo' ) }}</button>
+      <button class="btn btn--ghost" @click="finish('modules')">{{ __( 'Configure modules', 'statute-seo' ) }}</button>
+    </div>
+  </div>
+</template>
+
+<script setup>
+/**
+ * Onboarding final step: Setup complete.
+ *
+ * Renders the "all set" confirmation and offers connecting to Statute Cloud
+ * as a suggested, optional next step. The mandatory "API Key" step from the
+ * earlier onboarding flow was removed (spec 039); cloud connection is now
+ * surfaced here because it is genuinely optional.
+ *
+ * Behavior:
+ *  - On mount we read /v1/cloud/account to detect an already-connected site.
+ *  - Connect (or Reconnect) marks onboarding complete, then starts the OAuth
+ *    flow with return_page=statute-seo-ai, so the user lands on the AI page
+ *    with their credits once Statute Cloud authorizes the site. Onboarding is
+ *    completed first because an unfinished wizard redirects every Statute
+ *    SEO page back to itself.
+ *
+ * @since 1.0.0
+ */
+import { computed, onMounted } from 'vue'
+import { __, sprintf, _n } from '@wordpress/i18n'
+import Icon from '@/js/components/ui/Icon.vue'
+import HubSyncNote from '@/js/components/ai/HubSyncNote.vue'
+import api from '@/js/api'
+import { useCloudAccount } from '@/js/composables/useCloudAccount'
+import { freeCreditOffer } from '@/js/cloud/cloudContext'
+
+defineProps({
+  settings: { type: Object, default: () => ({}) },
+})
+
+const emit = defineEmits(['finish'])
+
+const headline = computed( () => __( "You're <em>all set.</em>", 'statute-seo' ) )
+
+const connectSub = computed( () => __( 'Optional — unlock AI optimization, keyword research, and bulk content generation.', 'statute-seo' ) + ' ' + freeCreditOffer() )
+
+const {
+  loadingState,
+  connected,
+  account,
+  error,
+  connecting,
+  disconnecting,
+  planLabel,
+  fetchAccount,
+  connect,
+  disconnect,
+} = useCloudAccount('statute-seo-ai')
+
+/**
+ * Finish onboarding, then connect; the browser leaves for Statute Cloud.
+ *
+ * @since 1.0.0
+ *
+ * @returns {Promise<void>}
+ */
+async function startConnect() {
+  try {
+    await api.post('/settings/onboarding-complete')
+  } catch {
+    // Connecting still works; the wizard simply shows again next time.
+  }
+  await connect()
+}
+
+function finish(destination) {
+  emit('finish', destination)
+}
+
+onMounted(() => {
+  fetchAccount()
+})
+</script>
+
+<style scoped>
+.done-step {
+  padding: 8px 0 4px;
+}
+
+.done-step__hero {
+  text-align: center;
+}
+
+.done-step__check {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--green-soft);
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 24px;
+}
+
+.h1 em {
+  font-style: normal;
+  color: var(--accent);
+  border-bottom: 4px solid var(--accent);
+  padding-bottom: 2px;
+}
+
+.done-step__suggest {
+  margin-top: 28px;
+  padding: 16px;
+  border: 1px solid var(--statute-line, #e2dccc);
+  border-radius: 6px;
+  background: var(--statute-paper, #f9f6f0);
+}
+
+.done-step__suggest-eyebrow {
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--statute-gold, #c89020);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.connect-card__head {
+  margin-bottom: 12px;
+}
+
+.connect-card__title {
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--statute-ink, #1c2540);
+  margin-bottom: 4px;
+}
+
+.connect-card__sub {
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.connect-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.done-step__skip-hint {
+  font-size: 12px;
+}
+
+.done-step__secondary {
+  margin-top: 24px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.connect-state {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border: 1px solid var(--statute-line, #e2dccc);
+  border-radius: 6px;
+  background: #fff;
+}
+.connect-state--loading {
+  color: var(--statute-ink-mute, #6b7390);
+  font-size: 13px;
+  align-items: center;
+}
+.connect-state--ok {
+  border-color: color-mix(in oklab, var(--green, #1f8a5b) 30%, transparent);
+  background: color-mix(in oklab, var(--green, #1f8a5b) 6%, #fff);
+}
+.connect-state__icon {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--green, #1f8a5b);
+  color: #fff;
+}
+.connect-state__body { flex: 1 1 auto; }
+.connect-state__title {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: var(--statute-ink, #1c2540);
+}
+.connect-state__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 12.5px;
+  color: var(--statute-ink-mute, #6b7390);
+  align-items: center;
+}
+.connect-state__plan { display: inline-flex; align-items: center; gap: 6px; }
+.connect-state__plan .dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.5;
+}
+.connect-state__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.connect-state__danger {
+  color: var(--red, #c83a3a);
+}
+.connect-error--inline {
+  margin: 10px 0 0;
+}
+.connect-error {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--red, #c83a3a) 6%, #fff);
+  border: 1px solid color-mix(in oklab, var(--red, #c83a3a) 30%, transparent);
+  color: var(--red, #c83a3a);
+  font-size: 12.5px;
+}
+</style>
