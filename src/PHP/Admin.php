@@ -1,0 +1,664 @@
+<?php
+namespace StatuteSeo;
+
+use StatuteSeo\Admin\AiPageAccess;
+use StatuteSeo\Admin\CloudScriptData;
+use StatuteSeo\Admin\AdminFonts;
+use StatuteSeo\Admin\AdminStyles;
+use StatuteSeo\Admin\DrawerAssets;
+use StatuteSeo\Admin\ViteManifest;
+use StatuteSeo\Cloud\CredentialStore;
+use StatuteSeo\Integrations\LicensioKb\ListUrls;
+use StatuteSeo\Services\DrawerAccess;
+use StatuteSeo\Services\ModuleRegistry;
+use StatuteSeo\Services\SiteWideAccess;
+use StatuteSeo\Writing\WritingModule;
+use StatuteSeo\Optimize\BulkBannerData;
+use StatuteSeo\Utils\AssetVersion;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Admin menu and asset registration for Statute SEO.
+ *
+ * @since 1.0.0
+ */
+class Admin {
+
+    /**
+     * Map admin page slug to mount ID and script handle/file.
+     *
+     * `deps` lists script handles the page needs on top of `wp-i18n`.
+     *
+     * @since 1.0.0
+     *
+     * @var array<string, array{mount_id: string, handle: string, file: string, deps?: string[]}>
+     */
+    private $page_apps = array(
+        'statute-seo'                => array(
+            'mount_id' => 'statute-seo-dashboard',
+            'handle'   => 'statute-seo-dashboard',
+            'file'     => 'dashboard.min.js',
+        ),
+        'statute-seo-ai'             => array(
+            'mount_id' => 'statute-seo-ai',
+            'handle'   => 'statute-seo-ai',
+            'file'     => 'ai.min.js',
+        ),
+        'statute-seo-onboarding'     => array(
+            'mount_id' => 'statute-seo-onboarding',
+            'handle'   => 'statute-seo-onboarding',
+            'file'     => 'onboarding.min.js',
+        ),
+        'statute-seo-site-auditor'   => array(
+            'mount_id' => 'statute-seo-site-auditor',
+            'handle'   => 'statute-seo-site-auditor',
+            'file'     => 'site-auditor.min.js',
+        ),
+        'statute-seo-modules'        => array(
+            'mount_id' => 'statute-seo-modules',
+            'handle'   => 'statute-seo-modules',
+            'file'     => 'modules.min.js',
+        ),
+        'statute-seo-status-tools'   => array(
+            'mount_id' => 'statute-seo-status-tools',
+            'handle'   => 'statute-seo-status-tools',
+            'file'     => 'status-tools.min.js',
+        ),
+        'statute-seo-settings'       => array(
+            'mount_id' => 'statute-seo-settings',
+            'handle'   => 'statute-seo-settings',
+            'file'     => 'settings.min.js',
+        ),
+        'statute-seo-search-console' => array(
+            'mount_id' => 'statute-seo-search-console',
+            'handle'   => 'statute-seo-search-console',
+            'file'     => 'search-console.min.js',
+        ),
+        'statute-seo-redirections'   => array(
+            'mount_id' => 'statute-seo-redirections',
+            'handle'   => 'statute-seo-redirections',
+            'file'     => 'redirections.min.js',
+            // The screen reads extensions from the global wp.hooks instance.
+            'deps'     => array( 'wp-hooks' ),
+        ),
+    );
+
+    /**
+     * Stylesheet enqueuer for built entries, created on first use.
+     *
+     * @since 1.0.0
+     *
+     * @var AdminStyles|null
+     */
+    private $styles = null;
+
+    /**
+     * Loader of the universal SEO drawer.
+     *
+     * @since 1.0.0
+     *
+     * @var DrawerAssets
+     */
+    private $drawer;
+
+    /**
+     * Create the admin loader.
+     *
+     * @since 1.0.0
+     *
+     * @param DrawerAssets $drawer Loader of the universal SEO drawer.
+     */
+    public function __construct( DrawerAssets $drawer ) {
+        $this->drawer = $drawer;
+    }
+
+    /**
+     * Register admin_menu and admin_enqueue_scripts hooks.
+     *
+     * @since 1.0.0
+     *
+     * @return void
+     */
+    public function register_hooks(): void {
+        add_action( 'admin_menu', array( $this, 'register_menu' ) );
+        add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ), 10 );
+        add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_drawer' ), 11 );
+        add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_list_table_scores' ), 12 );
+        add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_drawer' ) );
+        // The Elementor editor prints its own page, without admin_enqueue_scripts.
+        add_action( 'elementor/editor/after_enqueue_scripts', array( $this, 'enqueue_drawer' ) );
+        add_filter( 'script_loader_tag', array( $this, 'script_module_type' ), 10, 3 );
+        add_action( 'admin_init', array( $this, 'maybe_redirect_to_onboarding' ) );
+    }
+
+    /**
+     * Register all admin menu pages.
+     *
+     * The Dashboard and Site Auditor pages need the capabilities the Role
+     * Manager assigns to them, so a role given those capabilities can open
+     * them without manage_options. Users with manage_options always open both
+     * pages, as their REST endpoints allow. When a user lacks the Dashboard
+     * capability WordPress points the top-level menu at the first page the
+     * user can open.
+     *
+     * @since 1.0.0
+     *
+     * @return void
+     */
+    public function register_menu(): void {
+        $dashboard_cap    = $this->page_capability( 'statute_seo_dashboard' );
+        $site_auditor_cap = $this->page_capability( 'statute_seo_site_auditor' );
+
+        add_menu_page(
+            __( 'Statute SEO', 'statute-seo' ),
+            __( 'Statute SEO', 'statute-seo' ),
+            $dashboard_cap,
+            'statute-seo',
+            array( $this, 'render_app' ),
+            $this->get_menu_icon()
+        );
+
+        add_submenu_page(
+            'statute-seo',
+            __( 'Dashboard', 'statute-seo' ),
+            __( 'Dashboard', 'statute-seo' ),
+            $dashboard_cap,
+            'statute-seo',
+            array( $this, 'render_app' )
+        );
+
+        // Always listed for the settings capability: the AI page is where the
+        // site connects to Statute Cloud, so it must not depend on a module or
+        // on the connection. Users who may run the AI actions open it for their
+        // AI tools.
+        add_submenu_page(
+            'statute-seo',
+            __( 'AI', 'statute-seo' ),
+            __( 'AI', 'statute-seo' ),
+            AiPageAccess::capability(),
+            'statute-seo-ai',
+            array( $this, 'render_app' )
+        );
+
+        if ( ModuleRegistry::is_enabled( 'seo-analysis' ) ) {
+            add_submenu_page(
+                'statute-seo',
+                __( 'Site Auditor', 'statute-seo' ),
+                __( 'Site Auditor', 'statute-seo' ),
+                $site_auditor_cap,
+                'statute-seo-site-auditor',
+                array( $this, 'render_app' )
+            );
+        }
+
+        add_submenu_page(
+            'statute-seo',
+            __( 'Modules', 'statute-seo' ),
+            __( 'Modules', 'statute-seo' ),
+            'manage_options',
+            'statute-seo-modules',
+            array( $this, 'render_app' )
+        );
+
+        add_submenu_page(
+            'statute-seo',
+            __( 'Search Console', 'statute-seo' ),
+            __( 'Search Console', 'statute-seo' ),
+            'manage_options',
+            'statute-seo-search-console',
+            array( $this, 'render_app' )
+        );
+
+        if ( ModuleRegistry::is_enabled( 'redirections' ) ) {
+            add_submenu_page(
+                'statute-seo',
+                __( 'Redirections', 'statute-seo' ),
+                __( 'Redirections', 'statute-seo' ),
+                'manage_options',
+                'statute-seo-redirections',
+                array( $this, 'render_app' )
+            );
+        }
+
+        add_submenu_page(
+            'statute-seo',
+            __( 'Status & Tools', 'statute-seo' ),
+            __( 'Status & Tools', 'statute-seo' ),
+            'statute_seo_status_tools',
+            'statute-seo-status-tools',
+            array( $this, 'render_app' )
+        );
+
+        add_submenu_page(
+            'statute-seo',
+            __( 'Settings', 'statute-seo' ),
+            __( 'Settings', 'statute-seo' ),
+            'manage_options',
+            'statute-seo-settings',
+            array( $this, 'render_app' )
+        );
+
+        // Hidden onboarding page: an empty parent keeps it out of the sidebar
+        // menu. Null would reach plugin_basename() and log PHP deprecations.
+        $onboarding_hook = add_submenu_page(
+            '',
+            __( 'Statute SEO Setup', 'statute-seo' ),
+            '',
+            'manage_options',
+            'statute-seo-onboarding',
+            array( $this, 'render_app' )
+        );
+        if ( is_string( $onboarding_hook ) ) {
+            add_action( 'load-' . $onboarding_hook, array( $this, 'set_onboarding_title' ) );
+        }
+    }
+
+    /**
+     * Give the hidden setup wizard page its admin title.
+     *
+     * A page registered without a parent has no menu entry, so WordPress finds
+     * no title for it and hands null to the admin header, which logs a PHP
+     * deprecation notice. Setting the title global first avoids that.
+     *
+     * @since 1.0.0
+     *
+     * @return void
+     */
+    public function set_onboarding_title(): void {
+        global $title;
+        // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- WordPress reads the admin page title from this global.
+        $title = __( 'Statute SEO Setup', 'statute-seo' );
+    }
+
+    /**
+     * Capability a Role Manager page requires from the current user.
+     *
+     * Users with manage_options keep the page even when the Role Manager took
+     * its capability away from their role; everyone else needs the mapped
+     * capability.
+     *
+     * @since 1.0.0
+     *
+     * @param string $mapped_cap Capability the Role Manager assigns for the page.
+     *
+     * @return string manage_options for site administrators, otherwise the mapped capability.
+     */
+    private function page_capability( string $mapped_cap ): string {
+        return current_user_can( 'manage_options' ) ? 'manage_options' : $mapped_cap;
+    }
+
+    /**
+     * Build the admin menu icon as a base64 SVG data URI.
+     *
+     * Inlining the logo SVG as a data URI lets WordPress core size it like
+     * a dashicon (20px, via its `.wp-menu-image.svg` rule) instead of
+     * rendering the image at its intrinsic dimensions.
+     *
+     * @since 1.0.0
+     *
+     * @return string Data URI for the menu icon, or a dashicon fallback.
+     */
+    private function get_menu_icon(): string {
+        $icon_path = STATUTE_SEO_DIR . '/assets/images/logo/statute-seo-icon.svg';
+
+        if ( ! is_readable( $icon_path ) ) {
+            return 'dashicons-shield';
+        }
+
+        $svg = file_get_contents( $icon_path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local plugin asset, not a remote URL.
+
+        if ( false === $svg ) {
+            return 'dashicons-shield';
+        }
+
+        return 'data:image/svg+xml;base64,' . base64_encode( $svg ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Standard WP menu icon embedding.
+    }
+
+    /**
+     * Render Vue app mount point for the current admin page.
+     */
+    public function render_app(): void {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display-only read of the admin page slug.
+        $page = isset( $_GET['page'] ) ? sanitize_key( $_GET['page'] ) : '';
+        $apps = $this->page_apps;
+        $info = isset( $apps[ $page ] ) ? $apps[ $page ] : $apps['statute-seo'];
+        $id   = $info['mount_id'];
+        echo '<div id="' . esc_attr( $id ) . '" class="statute-seo-app-container"></div>';
+    }
+
+    /**
+     * Enqueue the Vue app script for the current plugin admin page only.
+     *
+     * Fires statute_seo_admin_app_enqueued once the app script and its
+     * statuteSeoConfig data are enqueued.
+     *
+     * @since 1.0.0
+     *
+     * @param string $hook Current admin screen hook.
+     *
+     * @return void
+     */
+    public function enqueue_assets( $hook ): void { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- WP admin_enqueue_scripts signature.
+        unset( $hook );
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display-only read of the admin page slug.
+        $page = isset( $_GET['page'] ) ? sanitize_key( $_GET['page'] ) : '';
+        if ( ! isset( $this->page_apps[ $page ] ) ) {
+            return;
+        }
+
+        $info   = $this->page_apps[ $page ];
+        $handle = $info['handle'];
+        $path   = STATUTE_SEO_DIR . '/assets/dist/js/' . $info['file'];
+
+        if ( ! file_exists( $path ) ) {
+            return;
+        }
+
+        wp_enqueue_script(
+            $handle,
+            STATUTE_SEO_URL . 'assets/dist/js/' . $info['file'],
+            array_merge( array( 'wp-i18n' ), isset( $info['deps'] ) ? $info['deps'] : array() ),
+            AssetVersion::of( 'assets/dist/js/' . $info['file'] ),
+            true
+        );
+
+        // Register translations for this Vue app so @wordpress/i18n strings
+        // pick up JSON translation files generated by `wp i18n make-json`.
+        wp_set_script_translations(
+            $handle,
+            'statute-seo',
+            STATUTE_SEO_DIR . '/languages'
+        );
+
+        // Always load the design system CSS (contains CSS variables + Ant Design base styles).
+        $design_system_css = STATUTE_SEO_DIR . '/assets/dist/css/design-system.min.css';
+        if ( file_exists( $design_system_css ) ) {
+            wp_enqueue_style(
+                'statute-seo-design-system',
+                STATUTE_SEO_URL . 'assets/dist/css/design-system.min.css',
+                array(),
+                AssetVersion::of( 'assets/dist/css/design-system.min.css' )
+            );
+            wp_add_inline_style( 'statute-seo-design-system', AdminFonts::css() );
+        }
+
+        // The page CSS plus the CSS of every shared chunk the page imports
+        // (the ant-design-vue reset chunk, the credits dialog, tool panels),
+        // read from the Vite manifest.
+        $this->styles()->enqueue_entry( 'js/' . $info['file'], array( 'statute-seo-design-system' ), array() );
+
+        $current_user = wp_get_current_user();
+        $tracked      = $this->get_tracked_post_types();
+        $config_data  = array(
+            'nonce'            => wp_create_nonce( 'wp_rest' ),
+            'restUrl'          => rest_url( 'statute-seo/v1/' ),
+            'homeUrl'          => home_url(),
+            'ajaxUrl'          => admin_url( 'admin-ajax.php' ),
+            'adminUrl'         => admin_url(),
+            'version'          => STATUTE_SEO_VERSION,
+            // Password fields are masked: roles without the settings capability
+            // can open the Dashboard and Site Auditor pages.
+            'settings'         => Settings::get_nested_values(),
+            'pluginsUrl'       => plugins_url() . '/',
+            'pluginUrl'        => STATUTE_SEO_URL,
+            'currentUser'      => array(
+                'name'                 => isset( $current_user->display_name ) ? (string) $current_user->display_name : '',
+                // Voice profiles and custom templates need the Manage AI templates permission.
+                'canManageAiTemplates' => current_user_can( 'statute_seo_ai_templates' ) || current_user_can( 'manage_options' ),
+                // The AI page Overview (connection, credits, prices, AI settings) needs the settings permission.
+                'canManageAi'          => current_user_can( 'statute_seo_settings' ) || current_user_can( 'manage_options' ),
+                // Users without the Overview get the AI tools they may use in a Tools tab.
+                'canOptimize'          => DrawerAccess::can_optimize(),
+                // The AI Agent Access card links to the AI agent log for users who may open Status & Tools > Logs.
+                'canViewLogs'          => current_user_can( 'statute_seo_status_tools' ) || current_user_can( 'manage_options' ),
+                // Redirects, migrations and robots.txt saves need manage_options, so other users do not get those controls.
+                'canManageSiteWide'    => SiteWideAccess::can_manage(),
+            ),
+            'trackedPostTypes' => $tracked,
+            'listUrls'         => ListUrls::for_types( $tracked ),
+            'postTypeLabels'   => TrackedPostTypes::labels( $tracked ),
+            'cloudConnected'   => ( new CredentialStore() )->is_connected(),
+            'cloud'            => CloudScriptData::get(),
+            // The AI page shows the Content AI History tab only when the writer module is on and the user may write.
+            'canWrite'         => ModuleRegistry::is_enabled( WritingModule::SLUG ) && DrawerAccess::can_optimize(),
+            'modules'          => array(
+                'instantIndexing' => ModuleRegistry::is_enabled( 'instant-indexing' ),
+                'monitor404'      => ModuleRegistry::is_enabled( '404-monitor' ),
+                'roleManager'     => ModuleRegistry::is_enabled( 'role-manager' ),
+                'redirections'    => ModuleRegistry::is_enabled( 'redirections' ),
+                'contentWriter'   => ModuleRegistry::is_enabled( 'content-writer' ),
+            ),
+        );
+
+        // The AI settings card hides these fields from users without manage_options; the settings route refuses them.
+        $config_data['adminOnlySettingsFields'] = SiteWideAccess::ADMIN_ONLY_SETTINGS_FIELDS;
+
+        if ( 'statute-seo-onboarding' === $page ) {
+            $post_type_options = array();
+            foreach ( get_post_types( array( 'public' => true ), 'objects' ) as $pt ) {
+                $post_type_options[] = array(
+                    'value' => $pt->name,
+                    'label' => $pt->label,
+                );
+            }
+            $config_data['postTypeOptions'] = $post_type_options;
+        }
+
+        wp_localize_script( $handle, 'statuteSeoConfig', $config_data );
+
+        /**
+         * Fires after a Statute SEO admin app script is enqueued.
+         *
+         * Lets another plugin load its own script on one Statute SEO screen
+         * only, e.g. extensions for the Redirections screen when $page is
+         * statute-seo-redirections. Make that script depend on $handle so it
+         * prints after the app's statuteSeoConfig data.
+         *
+         * @since 1.0.0
+         *
+         * @param string $page   Admin page slug, e.g. statute-seo-redirections.
+         * @param string $handle Script handle of the page app, e.g. statute-seo-redirections.
+         */
+        do_action( 'statute_seo_admin_app_enqueued', $page, $handle );
+    }
+
+    /**
+     * The stylesheet enqueuer for this request.
+     *
+     * @since 1.0.0
+     *
+     * @return AdminStyles Enqueuer sharing one manifest read across every entry enqueued in this request.
+     */
+    private function styles(): AdminStyles {
+        if ( null === $this->styles ) {
+            $this->styles = new AdminStyles(
+                new ViteManifest( STATUTE_SEO_DIR . '/assets/dist/manifest.json' ),
+                STATUTE_SEO_DIR,
+                STATUTE_SEO_URL
+            );
+        }
+
+        return $this->styles;
+    }
+
+    /**
+     * Screens where the universal SEO drawer is loaded.
+     *
+     * @since 1.0.0
+     *
+     * @var array<int, string>
+     */
+    private const DRAWER_SCREENS = array( 'post.php', 'post-new.php', 'edit.php', 'edit-tags.php', 'term.php', 'users.php', 'user-edit.php', 'profile.php' );
+
+    /**
+     * Enqueue the universal SEO drawer Vue app on any screen that surfaces a
+     * trigger button (post lists, term lists, user list, classic editor,
+     * block editor) plus the block editor assets hook and the Elementor
+     * editor, which WordPress serves from the post edit screen.
+     *
+     * @since 1.0.0
+     *
+     * @param string $hook Current admin screen hook (unused — gating uses $pagenow).
+     *
+     * @return void
+     */
+    public function enqueue_drawer( $hook = '' ): void { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found
+        global $pagenow;
+
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display-only read of the admin page slug.
+        $page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+
+        // The Dashboard's "Pages, by score" table dispatches `statute-seo:open`
+        // from its row chips, so the drawer must load there too. Other plugin
+        // admin pages have their own Vue apps and don't need the drawer.
+        if ( isset( $this->page_apps[ $page ] ) && 'statute-seo' !== $page ) {
+            return;
+        }
+
+        $is_dashboard = ( 'statute-seo' === $page );
+        if ( ! $is_dashboard && ! in_array( $pagenow, self::DRAWER_SCREENS, true ) ) {
+            return;
+        }
+
+        $this->drawer->enqueue();
+    }
+
+    /**
+     * Enqueue the list-table score hydration entry on the Posts/Pages list.
+     *
+     * The Posts list table emits a placeholder span for every row's SEO Score
+     * cell; this script batches the un-scored IDs into a single POST to
+     * `/statute-seo/v1/checks/page` and rebuilds the {@see ScoreChipRenderer}
+     * markup in place as the response arrives. Gated to `edit.php` for any
+     * post type tracked via the optimization settings, so we don't bundle it
+     * on screens that have no placeholders to hydrate.
+     *
+     * @since 1.0.0
+     *
+     * @param string $hook Current admin screen hook.
+     *
+     * @return void
+     */
+    public function enqueue_list_table_scores( string $hook ): void {
+        if ( 'edit.php' !== $hook ) {
+            return;
+        }
+
+        $screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+        if ( ! $screen || empty( $screen->post_type ) ) {
+            return;
+        }
+
+        $tracked = $this->get_tracked_post_types();
+        if ( ! in_array( $screen->post_type, $tracked, true ) ) {
+            return;
+        }
+
+        $script_path = STATUTE_SEO_DIR . '/assets/dist/js/list-table-scores.min.js';
+        if ( ! file_exists( $script_path ) ) {
+            return;
+        }
+
+        wp_enqueue_script(
+            'statute-seo-list-table-scores',
+            STATUTE_SEO_URL . 'assets/dist/js/list-table-scores.min.js',
+            array( 'wp-i18n' ),
+            AssetVersion::of( 'assets/dist/js/list-table-scores.min.js' ),
+            true
+        );
+
+        wp_set_script_translations(
+            'statute-seo-list-table-scores',
+            'statute-seo',
+            STATUTE_SEO_DIR . '/languages'
+        );
+
+        wp_localize_script(
+            'statute-seo-list-table-scores',
+            'statuteSeoLazyChecks',
+            array_merge( BulkBannerData::for_current_user(), array( 'batchSize' => 40 ) )
+        );
+    }
+
+    /**
+     * Redirect first-time admins to the onboarding wizard.
+     */
+    public function maybe_redirect_to_onboarding(): void {
+        if ( ! current_user_can( 'manage_options' ) ) {
+            return;
+        }
+
+        if ( get_option( 'statute_seo_onboarding_complete' ) ) {
+            return;
+        }
+
+        if ( wp_doing_ajax() ) {
+            return;
+        }
+
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display-only read of the admin page slug.
+        $page = isset( $_GET['page'] ) ? sanitize_key( $_GET['page'] ) : '';
+
+        // Already on onboarding page.
+        if ( 'statute-seo-onboarding' === $page ) {
+            return;
+        }
+
+        // Only redirect when visiting an Statute SEO page.
+        if ( empty( $page ) || strpos( $page, 'statute-seo' ) !== 0 ) {
+            return;
+        }
+
+        wp_safe_redirect( admin_url( 'admin.php?page=statute-seo-onboarding' ) );
+        exit;
+    }
+
+    /**
+     * Inline CSS for the SEO score chip rendered in post list tables.
+     *
+     * Kept inline (rather than a separate enqueued file) because the markup is
+     * server-rendered in {@see \StatuteSeo\Admin\PostListTableColumns::render_score}
+     * and the rule set is tiny; an extra HTTP request would dwarf the payload.
+     *
+     * @since 1.0.0
+     *
+     * @return string Minified CSS.
+     */
+    /**
+     * Return the tracked post type slugs that are registered on this site, so
+     * the Dashboard's "Fix" buttons always land on a real, tracked post type.
+     *
+     * @since 1.0.0
+     *
+     * @return array<int, string>
+     */
+    private function get_tracked_post_types(): array {
+        return TrackedPostTypes::get();
+    }
+
+    /**
+     * Add type="module" to the app script so ESM (import/export) is accepted.
+     *
+     * @since 1.0.0
+     *
+     * @param string $tag    Script tag.
+     * @param string $handle Handle.
+     * @param string $src    Source URL.
+     *
+     * @return string
+     */
+    public function script_module_type( string $tag, string $handle, string $src ): string {
+        unset( $src );
+        $module_handles   = array_column( $this->page_apps, 'handle' );
+        $module_handles[] = 'statute-seo-drawer';
+        $module_handles[] = 'statute-seo-list-table-scores';
+        if ( ! in_array( $handle, $module_handles, true ) ) {
+            return $tag;
+        }
+        if ( strpos( $tag, 'type="module"' ) !== false || strpos( $tag, "type='module'" ) !== false ) {
+            return $tag;
+        }
+        return str_replace( '<script ', '<script type="module" ', $tag );
+    }
+}

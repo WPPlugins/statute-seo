@@ -1,0 +1,1057 @@
+{
+  "AiActionButton.css": {
+    "file": "css/AiActionButton.min.css",
+    "src": "AiActionButton.css"
+  },
+  "AiCreditMeter.css": {
+    "file": "css/AiCreditMeter.min.css",
+    "src": "AiCreditMeter.css"
+  },
+  "CreditsDialog.css": {
+    "file": "css/CreditsDialog.min.css",
+    "src": "CreditsDialog.css"
+  },
+  "HubSyncNote.css": {
+    "file": "css/HubSyncNote.min.css",
+    "src": "HubSyncNote.css"
+  },
+  "ImageGenerator.css": {
+    "file": "css/ImageGenerator.min.css",
+    "src": "ImageGenerator.css"
+  },
+  "InternalLinksPanel.css": {
+    "file": "css/InternalLinksPanel.min.css",
+    "src": "InternalLinksPanel.css"
+  },
+  "OptimizeScopeModal.css": {
+    "file": "css/OptimizeScopeModal.min.css",
+    "src": "OptimizeScopeModal.css"
+  },
+  "PreviewPopover.css": {
+    "file": "css/PreviewPopover.min.css",
+    "src": "PreviewPopover.css"
+  },
+  "SiteAuditor.css": {
+    "file": "css/SiteAuditor.min.css",
+    "src": "SiteAuditor.css"
+  },
+  "Tag.css": {
+    "file": "css/Tag.min.css",
+    "src": "Tag.css"
+  },
+  "VoicePicker.css": {
+    "file": "css/VoicePicker.min.css",
+    "src": "VoicePicker.css"
+  },
+  "_AiActionButton-fd995f22.min.js": {
+    "css": [
+      "css/AiActionButton.min.css"
+    ],
+    "file": "js/AiActionButton-fd995f22.min.js",
+    "imports": [
+      "_wpI18n-46635509.min.js",
+      "_Icon-ac4fe511.min.js",
+      "_cloudContext-603ed8ec.min.js",
+      "_handleCloudError-5ea2a43e.min.js",
+      "__plugin-vue_export-helper-13e61f5e.min.js"
+    ]
+  },
+  "_AiCreditMeter-ec74fca4.min.js": {
+    "css": [
+      "css/AiCreditMeter.min.css"
+    ],
+    "file": "js/AiCreditMeter-ec74fca4.min.js",
+    "imports": [
+      "_wpI18n-46635509.min.js",
+      "_Bar-5b76aa8f.min.js",
+      "_Icon-ac4fe511.min.js",
+      "_cloudContext-603ed8ec.min.js",
+      "_aiCatalog-58aa927e.min.js",
+      "_CloudPricingNote-0a6df7e2.min.js",
+      "__plugin-vue_export-helper-13e61f5e.min.js"
+    ]
+  },
+  "_AntdIcon-e1f06858.min.js": {
+    "file": "js/AntdIcon-e1f06858.min.js",
+    "imports": [
+      "_cx-696a1170.min.js",
+      "__plugin-vue_export-helper-13e61f5e.min.js"
+    ]
+  },
+  "_AppTopbar-3f16a216.min.js": {
+    "file": "js/AppTopbar-3f16a216.min.js",
+    "imports": [
+      "_wpI18n-46635509.min.js",
+      "_Icon-ac4fe511.min.js",
+      "_api-17878739.min.js",
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_cx-696a1170.min.js"
+    ]
+  },
+  "_Bar-5b76aa8f.min.js": {
+    "file": "js/Bar-5b76aa8f.min.js",
+    "imports": [
+      "__plugin-vue_export-helper-13e61f5e.min.js"
+    ]
+  },
+  "_CloudPricingNote-0a6df7e2.min.js": {
+    "file": "js/CloudPricingNote-0a6df7e2.min.js",
+    "imports": [
+      "_cloudContext-603ed8ec.min.js",
+      "_wpI18n-46635509.min.js",
+      "__plugin-vue_export-helper-13e61f5e.min.js"
+    ]
+  },
+  "_CreditsDialog-0a71514d.min.js": {
+    "css": [
+      "css/CreditsDialog.min.css",
+      "css/z-index.min.css"
+    ],
+    "file": "js/CreditsDialog-0a71514d.min.js",
+    "imports": [
+      "_wpI18n-46635509.min.js",
+      "_Icon-ac4fe511.min.js",
+      "_CloudPricingNote-0a6df7e2.min.js",
+      "_HubSyncNote-0bcb9da4.min.js",
+      "_cloudContext-603ed8ec.min.js",
+      "_handleCloudError-5ea2a43e.min.js",
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_aiCatalog-58aa927e.min.js"
+    ]
+  },
+  "_DotPill-01b8c120.min.js": {
+    "file": "js/DotPill-01b8c120.min.js",
+    "imports": [
+      "_cx-696a1170.min.js",
+      "__plugin-vue_export-helper-13e61f5e.min.js"
+    ]
+  },
+  "_ExclamationCircleOutlined-bd3cb865.min.js": {
+    "file": "js/ExclamationCircleOutlined-bd3cb865.min.js",
+    "imports": [
+      "_cx-696a1170.min.js",
+      "_AntdIcon-e1f06858.min.js",
+      "__plugin-vue_export-helper-13e61f5e.min.js"
+    ]
+  },
+  "_Field-c90d5751.min.js": {
+    "file": "js/Field-c90d5751.min.js",
+    "imports": [
+      "__plugin-vue_export-helper-13e61f5e.min.js"
+    ]
+  },
+  "_HubSyncNote-0bcb9da4.min.js": {
+    "css": [
+      "css/HubSyncNote.min.css"
+    ],
+    "file": "js/HubSyncNote-0bcb9da4.min.js",
+    "imports": [
+      "_wpI18n-46635509.min.js",
+      "__plugin-vue_export-helper-13e61f5e.min.js"
+    ]
+  },
+  "_Icon-ac4fe511.min.js": {
+    "file": "js/Icon-ac4fe511.min.js",
+    "imports": [
+      "__plugin-vue_export-helper-13e61f5e.min.js"
+    ]
+  },
+  "_ImageGenerator-57c70caf.min.js": {
+    "css": [
+      "css/ImageGenerator.min.css"
+    ],
+    "file": "js/ImageGenerator-57c70caf.min.js",
+    "imports": [
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_wpI18n-46635509.min.js",
+      "_AiActionButton-fd995f22.min.js",
+      "_cloudContext-603ed8ec.min.js",
+      "_elementorDocument-2aa55b9e.min.js"
+    ]
+  },
+  "_InternalLinksPanel-36261936.min.js": {
+    "css": [
+      "css/InternalLinksPanel.min.css"
+    ],
+    "file": "js/InternalLinksPanel-36261936.min.js",
+    "imports": [
+      "_wpI18n-46635509.min.js",
+      "_AiActionButton-fd995f22.min.js",
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_DotPill-01b8c120.min.js",
+      "_Icon-ac4fe511.min.js",
+      "_useJobResult-ce581f16.min.js",
+      "_handleCloudError-5ea2a43e.min.js",
+      "_cloudContext-603ed8ec.min.js"
+    ]
+  },
+  "_OptimizeScopeModal-79f08e9a.min.js": {
+    "css": [
+      "css/OptimizeScopeModal.min.css",
+      "css/z-index.min.css"
+    ],
+    "file": "js/OptimizeScopeModal-79f08e9a.min.js",
+    "imports": [
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_wpI18n-46635509.min.js",
+      "_Icon-ac4fe511.min.js",
+      "_cloudContext-603ed8ec.min.js",
+      "_openOptimize-38aec2ce.min.js",
+      "_aiCatalog-58aa927e.min.js"
+    ]
+  },
+  "_Pill-71bb6ceb.min.js": {
+    "file": "js/Pill-71bb6ceb.min.js",
+    "imports": [
+      "_cx-696a1170.min.js",
+      "__plugin-vue_export-helper-13e61f5e.min.js"
+    ]
+  },
+  "_PreviewPopover-46240bfd.min.js": {
+    "css": [
+      "css/PreviewPopover.min.css"
+    ],
+    "file": "js/PreviewPopover-46240bfd.min.js",
+    "imports": [
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_wpI18n-46635509.min.js",
+      "_useWritingRun-f0b8f2f9.min.js"
+    ]
+  },
+  "_SiteAuditor-5a32dfe7.min.js": {
+    "css": [
+      "css/SiteAuditor.min.css"
+    ],
+    "file": "js/SiteAuditor-5a32dfe7.min.js",
+    "imports": [
+      "_wpI18n-46635509.min.js",
+      "_AppTopbar-3f16a216.min.js",
+      "_openOptimize-38aec2ce.min.js",
+      "_aiTools-3032156a.min.js",
+      "_Bar-5b76aa8f.min.js",
+      "_Pill-71bb6ceb.min.js",
+      "_Icon-ac4fe511.min.js",
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_CreditsDialog-0a71514d.min.js",
+      "_AiActionButton-fd995f22.min.js",
+      "_cloudContext-603ed8ec.min.js",
+      "_useJobResult-ce581f16.min.js",
+      "_OptimizeScopeModal-79f08e9a.min.js",
+      "_connectCallback-c72d4130.min.js",
+      "_api-17878739.min.js",
+      "_cx-696a1170.min.js"
+    ]
+  },
+  "_Tag-5c512af9.min.js": {
+    "css": [
+      "css/Tag.min.css"
+    ],
+    "file": "js/Tag-5c512af9.min.js",
+    "imports": [
+      "_scoreBands-82fb460b.min.js",
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_Icon-ac4fe511.min.js"
+    ]
+  },
+  "_Toggle-a83b85ef.min.js": {
+    "file": "js/Toggle-a83b85ef.min.js",
+    "imports": [
+      "_cx-696a1170.min.js",
+      "__plugin-vue_export-helper-13e61f5e.min.js"
+    ]
+  },
+  "_VoicePicker-2d02c131.min.js": {
+    "css": [
+      "css/VoicePicker.min.css"
+    ],
+    "file": "js/VoicePicker-2d02c131.min.js",
+    "imports": [
+      "_useWritingRun-f0b8f2f9.min.js",
+      "_wpI18n-46635509.min.js",
+      "_cloudContext-603ed8ec.min.js",
+      "_aiCatalog-58aa927e.min.js",
+      "__plugin-vue_export-helper-13e61f5e.min.js"
+    ]
+  },
+  "__plugin-vue_export-helper-13e61f5e.min.js": {
+    "file": "js/_plugin-vue_export-helper-13e61f5e.min.js"
+  },
+  "_aiCatalog-58aa927e.min.js": {
+    "file": "js/aiCatalog-58aa927e.min.js",
+    "imports": [
+      "_wpI18n-46635509.min.js",
+      "_cloudContext-603ed8ec.min.js",
+      "_api-17878739.min.js",
+      "__plugin-vue_export-helper-13e61f5e.min.js"
+    ]
+  },
+  "_aiTools-3032156a.min.js": {
+    "file": "js/aiTools-3032156a.min.js",
+    "imports": [
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_cloudContext-603ed8ec.min.js"
+    ]
+  },
+  "_api-17878739.min.js": {
+    "file": "js/api-17878739.min.js"
+  },
+  "_api-fdbbb85b.min.js": {
+    "file": "js/api-fdbbb85b.min.js",
+    "imports": [
+      "_wpI18n-46635509.min.js",
+      "_cloudContext-603ed8ec.min.js"
+    ]
+  },
+  "_blockEditorAdapter-03595562.min.js": {
+    "file": "js/blockEditorAdapter-03595562.min.js",
+    "imports": [
+      "_useWritingRun-f0b8f2f9.min.js"
+    ]
+  },
+  "_bulkEvents-7b6327a1.min.js": {
+    "file": "js/bulkEvents-7b6327a1.min.js"
+  },
+  "_cloudContext-603ed8ec.min.js": {
+    "file": "js/cloudContext-603ed8ec.min.js",
+    "imports": [
+      "_wpI18n-46635509.min.js",
+      "__plugin-vue_export-helper-13e61f5e.min.js"
+    ]
+  },
+  "_commands-7d7bc1d9.min.js": {
+    "file": "js/commands-7d7bc1d9.min.js",
+    "imports": [
+      "_wpI18n-46635509.min.js",
+      "_useWritingRun-f0b8f2f9.min.js"
+    ]
+  },
+  "_connectCallback-c72d4130.min.js": {
+    "file": "js/connectCallback-c72d4130.min.js",
+    "imports": [
+      "_wpI18n-46635509.min.js"
+    ]
+  },
+  "_cx-696a1170.min.js": {
+    "file": "js/cx-696a1170.min.js",
+    "imports": [
+      "__plugin-vue_export-helper-13e61f5e.min.js"
+    ]
+  },
+  "_elementorDocument-2aa55b9e.min.js": {
+    "file": "js/elementorDocument-2aa55b9e.min.js",
+    "imports": [
+      "_wpI18n-46635509.min.js",
+      "_cloudContext-603ed8ec.min.js",
+      "_VoicePicker-2d02c131.min.js"
+    ]
+  },
+  "_filterSubmit-df5bd4fd.min.js": {
+    "file": "js/filterSubmit-df5bd4fd.min.js"
+  },
+  "_handleCloudError-5ea2a43e.min.js": {
+    "file": "js/handleCloudError-5ea2a43e.min.js",
+    "imports": [
+      "_cloudContext-603ed8ec.min.js",
+      "__plugin-vue_export-helper-13e61f5e.min.js"
+    ]
+  },
+  "_index-4771ef55.min.js": {
+    "file": "js/index-4771ef55.min.js",
+    "imports": [
+      "_cx-696a1170.min.js",
+      "__plugin-vue_export-helper-13e61f5e.min.js"
+    ]
+  },
+  "_mediaTab-254d482d.min.js": {
+    "css": [
+      "css/mediaTab.min.css"
+    ],
+    "file": "js/mediaTab-254d482d.min.js",
+    "imports": [
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_wpI18n-46635509.min.js",
+      "_ImageGenerator-57c70caf.min.js"
+    ]
+  },
+  "_mountInlinePanel-df6e5a93.min.js": {
+    "css": [
+      "css/mountInlinePanel.min.css",
+      "css/z-index.min.css"
+    ],
+    "file": "js/mountInlinePanel-df6e5a93.min.js",
+    "imports": [
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_cloudContext-603ed8ec.min.js",
+      "_handleCloudError-5ea2a43e.min.js",
+      "_commands-7d7bc1d9.min.js",
+      "_useWritingRun-f0b8f2f9.min.js",
+      "_wpI18n-46635509.min.js",
+      "_VoicePicker-2d02c131.min.js",
+      "_PreviewPopover-46240bfd.min.js"
+    ]
+  },
+  "_openOptimize-38aec2ce.min.js": {
+    "file": "js/openOptimize-38aec2ce.min.js",
+    "imports": [
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_handleCloudError-5ea2a43e.min.js",
+      "_cloudContext-603ed8ec.min.js",
+      "_wpI18n-46635509.min.js",
+      "_aiCatalog-58aa927e.min.js",
+      "_filterSubmit-df5bd4fd.min.js"
+    ]
+  },
+  "_pinia-f27aae90.min.js": {
+    "file": "js/pinia-f27aae90.min.js",
+    "imports": [
+      "__plugin-vue_export-helper-13e61f5e.min.js"
+    ]
+  },
+  "_rank-tracking-3a8efb41.min.js": {
+    "css": [
+      "css/rank-tracking.min.css",
+      "css/z-index.min.css"
+    ],
+    "dynamicImports": [
+      "assets/js/components/content-brief/ContentBriefPanel.vue",
+      "assets/js/internal-links/InternalLinksTool.vue",
+      "assets/js/og-image/OgImageDefaultsTool.vue"
+    ],
+    "file": "js/rank-tracking-3a8efb41.min.js",
+    "imports": [
+      "_wpI18n-46635509.min.js",
+      "_cloudContext-603ed8ec.min.js",
+      "_elementorDocument-2aa55b9e.min.js",
+      "_Icon-ac4fe511.min.js",
+      "_useWritingRun-f0b8f2f9.min.js",
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_cx-696a1170.min.js",
+      "_AiActionButton-fd995f22.min.js",
+      "_VoicePicker-2d02c131.min.js",
+      "_blockEditorAdapter-03595562.min.js",
+      "_toolsApi-9f896561.min.js",
+      "_aiTools-3032156a.min.js",
+      "_useJobResult-ce581f16.min.js",
+      "_aiCatalog-58aa927e.min.js",
+      "_handleCloudError-5ea2a43e.min.js"
+    ]
+  },
+  "_scoreBands-82fb460b.min.js": {
+    "file": "js/scoreBands-82fb460b.min.js",
+    "imports": [
+      "_wpI18n-46635509.min.js"
+    ]
+  },
+  "_toolsApi-9f896561.min.js": {
+    "file": "js/toolsApi-9f896561.min.js",
+    "imports": [
+      "_useWritingRun-f0b8f2f9.min.js",
+      "_cloudContext-603ed8ec.min.js"
+    ]
+  },
+  "_useCloudAccount-4b509983.min.js": {
+    "file": "js/useCloudAccount-4b509983.min.js",
+    "imports": [
+      "_wpI18n-46635509.min.js",
+      "_api-17878739.min.js",
+      "_aiCatalog-58aa927e.min.js",
+      "__plugin-vue_export-helper-13e61f5e.min.js"
+    ]
+  },
+  "_useJobResult-ce581f16.min.js": {
+    "file": "js/useJobResult-ce581f16.min.js",
+    "imports": [
+      "_wpI18n-46635509.min.js",
+      "__plugin-vue_export-helper-13e61f5e.min.js"
+    ]
+  },
+  "_usePluginNames-5019ee52.min.js": {
+    "file": "js/usePluginNames-5019ee52.min.js"
+  },
+  "_useWritingRun-f0b8f2f9.min.js": {
+    "file": "js/useWritingRun-f0b8f2f9.min.js",
+    "imports": [
+      "_wpI18n-46635509.min.js",
+      "_cloudContext-603ed8ec.min.js",
+      "_handleCloudError-5ea2a43e.min.js",
+      "__plugin-vue_export-helper-13e61f5e.min.js"
+    ]
+  },
+  "_wpI18n-46635509.min.js": {
+    "file": "js/wpI18n-46635509.min.js"
+  },
+  "assets/css/design-system.css": {
+    "file": "css/design-system.min.css",
+    "isEntry": true,
+    "src": "assets/css/design-system.css"
+  },
+  "assets/js/components/content-brief/ContentBriefPanel.css": {
+    "file": "css/ContentBriefPanel.min.css",
+    "src": "assets/js/components/content-brief/ContentBriefPanel.css"
+  },
+  "assets/js/components/content-brief/ContentBriefPanel.vue": {
+    "css": [
+      "css/ContentBriefPanel.min.css",
+      "css/z-index.min.css"
+    ],
+    "file": "js/ContentBriefPanel-b133a620.min.js",
+    "imports": [
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_wpI18n-46635509.min.js",
+      "_Icon-ac4fe511.min.js",
+      "_AiActionButton-fd995f22.min.js",
+      "_cloudContext-603ed8ec.min.js",
+      "_useJobResult-ce581f16.min.js",
+      "_rank-tracking-3a8efb41.min.js",
+      "_handleCloudError-5ea2a43e.min.js",
+      "_elementorDocument-2aa55b9e.min.js",
+      "_VoicePicker-2d02c131.min.js",
+      "_useWritingRun-f0b8f2f9.min.js",
+      "_aiCatalog-58aa927e.min.js",
+      "_api-17878739.min.js",
+      "_cx-696a1170.min.js",
+      "_blockEditorAdapter-03595562.min.js",
+      "_toolsApi-9f896561.min.js",
+      "_aiTools-3032156a.min.js"
+    ],
+    "isDynamicEntry": true,
+    "src": "assets/js/components/content-brief/ContentBriefPanel.vue"
+  },
+  "assets/js/entries/ai.css": {
+    "file": "css/ai.min.css",
+    "src": "assets/js/entries/ai.css"
+  },
+  "assets/js/entries/ai.js": {
+    "css": [
+      "css/ai.min.css",
+      "css/z-index.min.css"
+    ],
+    "file": "js/ai.min.js",
+    "imports": [
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_index-4771ef55.min.js",
+      "_cx-696a1170.min.js",
+      "_wpI18n-46635509.min.js",
+      "_AppTopbar-3f16a216.min.js",
+      "_Icon-ac4fe511.min.js",
+      "_CreditsDialog-0a71514d.min.js",
+      "_cloudContext-603ed8ec.min.js",
+      "_handleCloudError-5ea2a43e.min.js",
+      "_rank-tracking-3a8efb41.min.js",
+      "_connectCallback-c72d4130.min.js",
+      "_CloudPricingNote-0a6df7e2.min.js",
+      "_HubSyncNote-0bcb9da4.min.js",
+      "_aiTools-3032156a.min.js",
+      "_aiCatalog-58aa927e.min.js",
+      "_AiCreditMeter-ec74fca4.min.js",
+      "_useCloudAccount-4b509983.min.js",
+      "_Field-c90d5751.min.js",
+      "_Toggle-a83b85ef.min.js",
+      "_api-17878739.min.js",
+      "_VoicePicker-2d02c131.min.js",
+      "_useWritingRun-f0b8f2f9.min.js",
+      "_ExclamationCircleOutlined-bd3cb865.min.js",
+      "_toolsApi-9f896561.min.js",
+      "_elementorDocument-2aa55b9e.min.js",
+      "_AiActionButton-fd995f22.min.js",
+      "_blockEditorAdapter-03595562.min.js",
+      "_useJobResult-ce581f16.min.js",
+      "_Bar-5b76aa8f.min.js",
+      "_AntdIcon-e1f06858.min.js"
+    ],
+    "isEntry": true,
+    "src": "assets/js/entries/ai.js"
+  },
+  "assets/js/entries/dashboard.css": {
+    "file": "css/dashboard.min.css",
+    "src": "assets/js/entries/dashboard.css"
+  },
+  "assets/js/entries/dashboard.js": {
+    "css": [
+      "css/dashboard.min.css"
+    ],
+    "file": "js/dashboard.min.js",
+    "imports": [
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_index-4771ef55.min.js",
+      "_cx-696a1170.min.js",
+      "_pinia-f27aae90.min.js",
+      "_wpI18n-46635509.min.js",
+      "_AppTopbar-3f16a216.min.js",
+      "_openOptimize-38aec2ce.min.js",
+      "_Bar-5b76aa8f.min.js",
+      "_Tag-5c512af9.min.js",
+      "_DotPill-01b8c120.min.js",
+      "_aiTools-3032156a.min.js",
+      "_Icon-ac4fe511.min.js",
+      "_AiActionButton-fd995f22.min.js",
+      "_AiCreditMeter-ec74fca4.min.js",
+      "_aiCatalog-58aa927e.min.js",
+      "_CloudPricingNote-0a6df7e2.min.js",
+      "_HubSyncNote-0bcb9da4.min.js",
+      "_cloudContext-603ed8ec.min.js",
+      "_connectCallback-c72d4130.min.js",
+      "_Pill-71bb6ceb.min.js",
+      "_api-17878739.min.js",
+      "_handleCloudError-5ea2a43e.min.js",
+      "_filterSubmit-df5bd4fd.min.js",
+      "_scoreBands-82fb460b.min.js"
+    ],
+    "isEntry": true,
+    "src": "assets/js/entries/dashboard.js"
+  },
+  "assets/js/entries/list-table-scores.js": {
+    "file": "js/list-table-scores.min.js",
+    "imports": [
+      "_wpI18n-46635509.min.js",
+      "_bulkEvents-7b6327a1.min.js",
+      "_scoreBands-82fb460b.min.js"
+    ],
+    "isEntry": true,
+    "src": "assets/js/entries/list-table-scores.js"
+  },
+  "assets/js/entries/media-alt-text.css": {
+    "file": "css/media-alt-text.min.css",
+    "src": "assets/js/entries/media-alt-text.css"
+  },
+  "assets/js/entries/media-alt-text.js": {
+    "css": [
+      "css/media-alt-text.min.css",
+      "css/z-index.min.css"
+    ],
+    "file": "js/media-alt-text.min.js",
+    "imports": [
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_wpI18n-46635509.min.js",
+      "_CreditsDialog-0a71514d.min.js",
+      "_cloudContext-603ed8ec.min.js",
+      "_handleCloudError-5ea2a43e.min.js",
+      "_filterSubmit-df5bd4fd.min.js",
+      "_Icon-ac4fe511.min.js",
+      "_CloudPricingNote-0a6df7e2.min.js",
+      "_HubSyncNote-0bcb9da4.min.js",
+      "_aiCatalog-58aa927e.min.js",
+      "_api-17878739.min.js"
+    ],
+    "isEntry": true,
+    "src": "assets/js/entries/media-alt-text.js"
+  },
+  "assets/js/entries/modules.css": {
+    "file": "css/modules.min.css",
+    "src": "assets/js/entries/modules.css"
+  },
+  "assets/js/entries/modules.js": {
+    "css": [
+      "css/modules.min.css"
+    ],
+    "file": "js/modules.min.js",
+    "imports": [
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_index-4771ef55.min.js",
+      "_cx-696a1170.min.js",
+      "_pinia-f27aae90.min.js",
+      "_wpI18n-46635509.min.js",
+      "_AppTopbar-3f16a216.min.js",
+      "_Icon-ac4fe511.min.js",
+      "_Pill-71bb6ceb.min.js",
+      "_DotPill-01b8c120.min.js",
+      "_Toggle-a83b85ef.min.js",
+      "_api-17878739.min.js"
+    ],
+    "isEntry": true,
+    "src": "assets/js/entries/modules.js"
+  },
+  "assets/js/entries/onboarding.css": {
+    "file": "css/onboarding.min.css",
+    "src": "assets/js/entries/onboarding.css"
+  },
+  "assets/js/entries/onboarding.js": {
+    "css": [
+      "css/onboarding.min.css"
+    ],
+    "file": "js/onboarding.min.js",
+    "imports": [
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_index-4771ef55.min.js",
+      "_cx-696a1170.min.js",
+      "_pinia-f27aae90.min.js",
+      "_wpI18n-46635509.min.js",
+      "_api-17878739.min.js",
+      "_Icon-ac4fe511.min.js",
+      "_Toggle-a83b85ef.min.js",
+      "_Pill-71bb6ceb.min.js",
+      "_Bar-5b76aa8f.min.js",
+      "_usePluginNames-5019ee52.min.js",
+      "_HubSyncNote-0bcb9da4.min.js",
+      "_useCloudAccount-4b509983.min.js",
+      "_cloudContext-603ed8ec.min.js",
+      "_aiCatalog-58aa927e.min.js"
+    ],
+    "isEntry": true,
+    "src": "assets/js/entries/onboarding.js"
+  },
+  "assets/js/entries/redirections.css": {
+    "file": "css/redirections.min.css",
+    "src": "assets/js/entries/redirections.css"
+  },
+  "assets/js/entries/redirections.js": {
+    "css": [
+      "css/redirections.min.css"
+    ],
+    "file": "js/redirections.min.js",
+    "imports": [
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_index-4771ef55.min.js",
+      "_cx-696a1170.min.js",
+      "_pinia-f27aae90.min.js",
+      "_wpI18n-46635509.min.js",
+      "_api-17878739.min.js",
+      "_Pill-71bb6ceb.min.js",
+      "_Icon-ac4fe511.min.js",
+      "_Toggle-a83b85ef.min.js"
+    ],
+    "isEntry": true,
+    "src": "assets/js/entries/redirections.js"
+  },
+  "assets/js/entries/search-console.css": {
+    "file": "css/search-console.min.css",
+    "src": "assets/js/entries/search-console.css"
+  },
+  "assets/js/entries/search-console.js": {
+    "css": [
+      "css/search-console.min.css"
+    ],
+    "file": "js/search-console.min.js",
+    "imports": [
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_index-4771ef55.min.js",
+      "_cx-696a1170.min.js",
+      "_pinia-f27aae90.min.js",
+      "_wpI18n-46635509.min.js",
+      "_api-17878739.min.js",
+      "_AppTopbar-3f16a216.min.js",
+      "_Icon-ac4fe511.min.js",
+      "_Pill-71bb6ceb.min.js",
+      "_HubSyncNote-0bcb9da4.min.js",
+      "_cloudContext-603ed8ec.min.js",
+      "_connectCallback-c72d4130.min.js"
+    ],
+    "isEntry": true,
+    "src": "assets/js/entries/search-console.js"
+  },
+  "assets/js/entries/settings.css": {
+    "file": "css/settings.min.css",
+    "src": "assets/js/entries/settings.css"
+  },
+  "assets/js/entries/settings.js": {
+    "css": [
+      "css/settings.min.css"
+    ],
+    "file": "js/settings.min.js",
+    "imports": [
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_index-4771ef55.min.js",
+      "_cx-696a1170.min.js",
+      "_pinia-f27aae90.min.js",
+      "_wpI18n-46635509.min.js",
+      "_AppTopbar-3f16a216.min.js",
+      "_Field-c90d5751.min.js",
+      "_Toggle-a83b85ef.min.js",
+      "_Icon-ac4fe511.min.js",
+      "_api-17878739.min.js",
+      "_ExclamationCircleOutlined-bd3cb865.min.js",
+      "_AntdIcon-e1f06858.min.js"
+    ],
+    "isEntry": true,
+    "src": "assets/js/entries/settings.js"
+  },
+  "assets/js/entries/site-auditor.js": {
+    "css": [
+      "css/z-index.min.css"
+    ],
+    "file": "js/site-auditor.min.js",
+    "imports": [
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_index-4771ef55.min.js",
+      "_cx-696a1170.min.js",
+      "_pinia-f27aae90.min.js",
+      "_SiteAuditor-5a32dfe7.min.js",
+      "_wpI18n-46635509.min.js",
+      "_AppTopbar-3f16a216.min.js",
+      "_Icon-ac4fe511.min.js",
+      "_api-17878739.min.js",
+      "_openOptimize-38aec2ce.min.js",
+      "_handleCloudError-5ea2a43e.min.js",
+      "_cloudContext-603ed8ec.min.js",
+      "_aiCatalog-58aa927e.min.js",
+      "_filterSubmit-df5bd4fd.min.js",
+      "_aiTools-3032156a.min.js",
+      "_Bar-5b76aa8f.min.js",
+      "_Pill-71bb6ceb.min.js",
+      "_CreditsDialog-0a71514d.min.js",
+      "_CloudPricingNote-0a6df7e2.min.js",
+      "_HubSyncNote-0bcb9da4.min.js",
+      "_AiActionButton-fd995f22.min.js",
+      "_useJobResult-ce581f16.min.js",
+      "_OptimizeScopeModal-79f08e9a.min.js",
+      "_connectCallback-c72d4130.min.js"
+    ],
+    "isEntry": true,
+    "src": "assets/js/entries/site-auditor.js"
+  },
+  "assets/js/entries/status-tools.css": {
+    "file": "css/status-tools.min.css",
+    "src": "assets/js/entries/status-tools.css"
+  },
+  "assets/js/entries/status-tools.js": {
+    "css": [
+      "css/status-tools.min.css",
+      "css/z-index.min.css"
+    ],
+    "file": "js/status-tools.min.js",
+    "imports": [
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_index-4771ef55.min.js",
+      "_cx-696a1170.min.js",
+      "_pinia-f27aae90.min.js",
+      "_wpI18n-46635509.min.js",
+      "_AppTopbar-3f16a216.min.js",
+      "_Icon-ac4fe511.min.js",
+      "_Bar-5b76aa8f.min.js",
+      "_api-17878739.min.js",
+      "_SiteAuditor-5a32dfe7.min.js",
+      "_Pill-71bb6ceb.min.js",
+      "_Field-c90d5751.min.js",
+      "_usePluginNames-5019ee52.min.js",
+      "_AntdIcon-e1f06858.min.js",
+      "_openOptimize-38aec2ce.min.js",
+      "_handleCloudError-5ea2a43e.min.js",
+      "_cloudContext-603ed8ec.min.js",
+      "_aiCatalog-58aa927e.min.js",
+      "_filterSubmit-df5bd4fd.min.js",
+      "_aiTools-3032156a.min.js",
+      "_CreditsDialog-0a71514d.min.js",
+      "_CloudPricingNote-0a6df7e2.min.js",
+      "_HubSyncNote-0bcb9da4.min.js",
+      "_AiActionButton-fd995f22.min.js",
+      "_useJobResult-ce581f16.min.js",
+      "_OptimizeScopeModal-79f08e9a.min.js",
+      "_connectCallback-c72d4130.min.js"
+    ],
+    "isEntry": true,
+    "src": "assets/js/entries/status-tools.js"
+  },
+  "assets/js/entries/writing-block-editor.js": {
+    "css": [
+      "css/z-index.min.css"
+    ],
+    "file": "js/writing-block-editor.min.js",
+    "imports": [
+      "_blockEditorAdapter-03595562.min.js",
+      "_wpI18n-46635509.min.js",
+      "_commands-7d7bc1d9.min.js",
+      "_useWritingRun-f0b8f2f9.min.js",
+      "_mediaTab-254d482d.min.js",
+      "_mountInlinePanel-df6e5a93.min.js",
+      "_cloudContext-603ed8ec.min.js",
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_handleCloudError-5ea2a43e.min.js",
+      "_ImageGenerator-57c70caf.min.js",
+      "_AiActionButton-fd995f22.min.js",
+      "_Icon-ac4fe511.min.js",
+      "_elementorDocument-2aa55b9e.min.js",
+      "_VoicePicker-2d02c131.min.js",
+      "_aiCatalog-58aa927e.min.js",
+      "_api-17878739.min.js",
+      "_PreviewPopover-46240bfd.min.js"
+    ],
+    "isEntry": true,
+    "src": "assets/js/entries/writing-block-editor.js"
+  },
+  "assets/js/entries/writing-classic.js": {
+    "css": [
+      "css/z-index.min.css"
+    ],
+    "file": "js/writing-classic.min.js",
+    "imports": [
+      "_VoicePicker-2d02c131.min.js",
+      "_mediaTab-254d482d.min.js",
+      "_mountInlinePanel-df6e5a93.min.js",
+      "_useWritingRun-f0b8f2f9.min.js",
+      "_wpI18n-46635509.min.js",
+      "_cloudContext-603ed8ec.min.js",
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_handleCloudError-5ea2a43e.min.js",
+      "_aiCatalog-58aa927e.min.js",
+      "_api-17878739.min.js",
+      "_ImageGenerator-57c70caf.min.js",
+      "_AiActionButton-fd995f22.min.js",
+      "_Icon-ac4fe511.min.js",
+      "_elementorDocument-2aa55b9e.min.js",
+      "_commands-7d7bc1d9.min.js",
+      "_PreviewPopover-46240bfd.min.js"
+    ],
+    "isEntry": true,
+    "src": "assets/js/entries/writing-classic.js"
+  },
+  "assets/js/entries/writing-elementor.js": {
+    "css": [
+      "css/z-index.min.css"
+    ],
+    "file": "js/writing-elementor.min.js",
+    "imports": [
+      "_VoicePicker-2d02c131.min.js",
+      "_mountInlinePanel-df6e5a93.min.js",
+      "_useWritingRun-f0b8f2f9.min.js",
+      "_wpI18n-46635509.min.js",
+      "_cloudContext-603ed8ec.min.js",
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_handleCloudError-5ea2a43e.min.js",
+      "_aiCatalog-58aa927e.min.js",
+      "_api-17878739.min.js",
+      "_commands-7d7bc1d9.min.js",
+      "_PreviewPopover-46240bfd.min.js"
+    ],
+    "isEntry": true,
+    "src": "assets/js/entries/writing-elementor.js"
+  },
+  "assets/js/entries/writing-product.css": {
+    "file": "css/writing-product.min.css",
+    "src": "assets/js/entries/writing-product.css"
+  },
+  "assets/js/entries/writing-product.js": {
+    "css": [
+      "css/writing-product.min.css"
+    ],
+    "file": "js/writing-product.min.js",
+    "imports": [
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_wpI18n-46635509.min.js",
+      "_PreviewPopover-46240bfd.min.js",
+      "_cloudContext-603ed8ec.min.js",
+      "_useWritingRun-f0b8f2f9.min.js",
+      "_toolsApi-9f896561.min.js",
+      "_handleCloudError-5ea2a43e.min.js"
+    ],
+    "isEntry": true,
+    "src": "assets/js/entries/writing-product.js"
+  },
+  "assets/js/internal-links/InternalLinksTool.css": {
+    "file": "css/InternalLinksTool.min.css",
+    "src": "assets/js/internal-links/InternalLinksTool.css"
+  },
+  "assets/js/internal-links/InternalLinksTool.vue": {
+    "css": [
+      "css/InternalLinksTool.min.css"
+    ],
+    "file": "js/InternalLinksTool-eabbdaf6.min.js",
+    "imports": [
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_wpI18n-46635509.min.js",
+      "_cloudContext-603ed8ec.min.js",
+      "_InternalLinksPanel-36261936.min.js",
+      "_AiActionButton-fd995f22.min.js",
+      "_Icon-ac4fe511.min.js",
+      "_handleCloudError-5ea2a43e.min.js",
+      "_DotPill-01b8c120.min.js",
+      "_cx-696a1170.min.js",
+      "_useJobResult-ce581f16.min.js"
+    ],
+    "isDynamicEntry": true,
+    "src": "assets/js/internal-links/InternalLinksTool.vue"
+  },
+  "assets/js/og-image/OgImageDefaultsTool.css": {
+    "file": "css/OgImageDefaultsTool.min.css",
+    "src": "assets/js/og-image/OgImageDefaultsTool.css"
+  },
+  "assets/js/og-image/OgImageDefaultsTool.vue": {
+    "css": [
+      "css/OgImageDefaultsTool.min.css"
+    ],
+    "file": "js/OgImageDefaultsTool-4605aa56.min.js",
+    "imports": [
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_wpI18n-46635509.min.js",
+      "_Field-c90d5751.min.js",
+      "_api-fdbbb85b.min.js",
+      "_cx-696a1170.min.js",
+      "_cloudContext-603ed8ec.min.js"
+    ],
+    "isDynamicEntry": true,
+    "src": "assets/js/og-image/OgImageDefaultsTool.vue"
+  },
+  "assets/js/seo-drawer/main.css": {
+    "file": "css/main.min.css",
+    "src": "assets/js/seo-drawer/main.css"
+  },
+  "assets/js/seo-drawer/main.js": {
+    "css": [
+      "css/main.min.css",
+      "css/z-index.min.css"
+    ],
+    "dynamicImports": [
+      "assets/js/components/content-brief/ContentBriefPanel.vue"
+    ],
+    "file": "js/statute-seo-drawer.min.js",
+    "imports": [
+      "__plugin-vue_export-helper-13e61f5e.min.js",
+      "_pinia-f27aae90.min.js",
+      "_wpI18n-46635509.min.js",
+      "_cx-696a1170.min.js",
+      "_openOptimize-38aec2ce.min.js",
+      "_scoreBands-82fb460b.min.js",
+      "_DotPill-01b8c120.min.js",
+      "_Icon-ac4fe511.min.js",
+      "_InternalLinksPanel-36261936.min.js",
+      "_useJobResult-ce581f16.min.js",
+      "_cloudContext-603ed8ec.min.js",
+      "_AiActionButton-fd995f22.min.js",
+      "_Bar-5b76aa8f.min.js",
+      "_Tag-5c512af9.min.js",
+      "_ImageGenerator-57c70caf.min.js",
+      "_api-fdbbb85b.min.js",
+      "_Field-c90d5751.min.js",
+      "_Toggle-a83b85ef.min.js",
+      "_rank-tracking-3a8efb41.min.js",
+      "_aiCatalog-58aa927e.min.js",
+      "_handleCloudError-5ea2a43e.min.js",
+      "_elementorDocument-2aa55b9e.min.js",
+      "_aiTools-3032156a.min.js",
+      "_VoicePicker-2d02c131.min.js",
+      "_useWritingRun-f0b8f2f9.min.js",
+      "_OptimizeScopeModal-79f08e9a.min.js",
+      "_commands-7d7bc1d9.min.js",
+      "_bulkEvents-7b6327a1.min.js",
+      "_CreditsDialog-0a71514d.min.js",
+      "_filterSubmit-df5bd4fd.min.js",
+      "_blockEditorAdapter-03595562.min.js",
+      "_toolsApi-9f896561.min.js",
+      "_api-17878739.min.js",
+      "_CloudPricingNote-0a6df7e2.min.js",
+      "_HubSyncNote-0bcb9da4.min.js"
+    ],
+    "isEntry": true,
+    "src": "assets/js/seo-drawer/main.js"
+  },
+  "assets/js/writing/classic/tinymcePlugin.js": {
+    "file": "js/writing-tinymce.min.js",
+    "isEntry": true,
+    "src": "assets/js/writing/classic/tinymcePlugin.js"
+  },
+  "mediaTab.css": {
+    "file": "css/mediaTab.min.css",
+    "src": "mediaTab.css"
+  },
+  "mountInlinePanel.css": {
+    "file": "css/mountInlinePanel.min.css",
+    "src": "mountInlinePanel.css"
+  },
+  "rank-tracking.css": {
+    "file": "css/rank-tracking.min.css",
+    "src": "rank-tracking.css"
+  },
+  "z-index.css": {
+    "file": "css/z-index.min.css",
+    "src": "z-index.css"
+  }
+}
